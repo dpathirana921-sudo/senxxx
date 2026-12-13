@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#191622"/>
+      <stop offset="65%" stop-color="#111116"/>
+      <stop offset="100%" stop-color="#ff9000" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect x="28" y="28" width="116" height="28" rx="6" fill="#ff9000"/>
+  <text x="41" y="47" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0a0a0c">ANIMATION</text>
+  <circle cx="320" cy="175" r="34" fill="#0a0a0c" fill-opacity="0.72" stroke="#ff9000" stroke-width="2.5"/>
+  <polygon points="312,160 312,190 338,175" fill="#ffffff"/>
+  <text x="28" y="320" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">Black White and Yellow Modern Welc</text>
+</svg>

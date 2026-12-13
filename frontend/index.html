@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>senxxx — Videos & Live Cams</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 18+ Age Verification Gate -->
+  <div id="ageGateOverlay" class="age-gate-overlay" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+    <div class="age-gate-card">
+      <div class="brand brand-lg">
+        <span class="brand-main">sen</span><span class="brand-hub">xxx</span>
+      </div>
+      <div class="age-badge">18+</div>
+      <h1 id="ageGateTitle">Age Verification Required</h1>
+      <p>Are you above 18 years of age? You must be 18+ to enter senxxx.</p>
+      <div class="age-gate-actions">
+        <button id="ageEnterBtn" class="btn-primary" type="button">Yes, I am 18+ (Enter)</button>
+        <button id="ageExitBtn" class="btn-ghost" type="button">No (Exit)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exit Screen -->
+  <div id="exitScreen" class="age-gate-overlay hidden">
+    <div class="age-gate-card">
+      <div class="age-badge exit-badge">18+</div>
+      <h1>Access Restricted</h1>
+      <p>You chose to exit because you are not 18 or older. You may close this tab now.</p>
+      <div class="age-gate-actions">
+        <button id="ageReenterBtn" class="btn-ghost" type="button">Return to Age Check</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Utility Strip (matching reference) -->
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <button class="utility-link" data-tab="home" type="button">SENXXX</button>
+      <button class="utility-link" data-tab="live" type="button">LIVE CAMS</button>
+      <button class="utility-link" data-tab="categories" type="button">CATEGORIES</button>
+      <button class="utility-link" data-tab="online" type="button">ONLINE USERS</button>
+      <button class="utility-link" id="utilityUploadLink" type="button">UPLOAD</button>
+      <span class="utility-link utility-muted">TRUST &amp; SAFETY</span>
+      <span class="utility-link utility-muted" id="utilityVisitorCounter">VISITORS: 0</span>
+      <span class="utility-link utility-muted">EN</span>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button id="menuToggle" class="hamburger-btn" aria-label="Toggle navigation" title="Menu">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <a href="#/" class="brand" id="brandLink">
+          <span class="brand-main">sen</span><span class="brand-hub">xxx</span>
+        </a>
+      </div>
+
+      <form id="searchForm" class="search-box" role="search">
+        <button type="submit" class="search-icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+          </svg>
+        </button>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search senxxx..."
+          autocomplete="off"
+          aria-label="Search videos"
+        />
+        <button type="button" id="clearSearchBtn" class="clear-search hidden" aria-label="Clear search">&times;</button>
+      </form>
+
+      <div class="topbar-right">
+        <button id="headerLiveBtn" class="btn-orange-pill" type="button">
+          <span class="live-dot live-dot-dark"></span>
+          <span>LIVE CAMS</span>
+        </button>
+
+        <button id="openUploadBtn" class="cloud-upload-btn" type="button" title="Upload new video" aria-label="Upload video">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+            <path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+          </svg>
+        </button>
+
+        <div id="authGuestActions" class="auth-buttons">
+          <button id="openLoginBtn" class="btn-header-link" type="button">Log In</button>
+          <button id="openSignupBtn" class="btn-header-signup" type="button">Sign Up</button>
+          <button id="avatarFallbackBtn" class="profile-circle-btn" type="button" aria-label="Account">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div id="authUserMenu" class="user-menu hidden">
+          <button id="myUploadsBtn" class="user-chip" type="button" title="Filter my uploads">
+            <span id="userAvatar" class="user-avatar">U</span>
+            <span id="userNameLabel">user</span>
+          </button>
+          <button id="logoutBtn" class="btn-header-link" type="button">Log Out</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Sub-Navigation Bar (matching reference) -->
+    <nav class="subnav" aria-label="Primary sections">
+      <div class="subnav-inner">
+        <button class="subnav-tab active" data-tab="home" type="button">HOME</button>
+        <button class="subnav-tab" data-tab="videos" type="button">VIDEOS <span class="caret">&#9662;</span></button>
+        <button class="subnav-tab" data-tab="categories" type="button">CATEGORIES <span class="caret">&#9662;</span></button>
+        <button class="subnav-tab" data-tab="live" type="button">LIVE CAMS <span class="caret">&#9662;</span></button>
+        <button class="subnav-tab" data-tab="online" type="button">ONLINE (<span id="topOnlineCount">0</span>)</button>
+        <button class="subnav-tab" data-tab="upload" type="button">UPLOAD</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Drawer Sidebar (toggled by orange hamburger menu) -->
+  <aside id="sidebar" class="sidebar" aria-label="Menu">
+    <div class="sidebar-group">
+      <h2 class="sidebar-heading">Live Cams (Separate)</h2>
+      <ul class="sidebar-list">
+        <li>
+          <button id="sidebarLiveCamsBtn" class="sidebar-item sidebar-live-btn" type="button">
+            <span><span class="live-dot"></span> Live Cams</span>
+            <span id="liveRoomCountBadge" class="cat-count">0</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-group">
+      <h2 class="sidebar-heading">Discover</h2>
+      <ul class="sidebar-list" id="sortNav">
+        <li><button class="sidebar-item active" data-sort="trending">Hot Videos</button></li>
+        <li><button class="sidebar-item" data-sort="views">Most Viewed</button></li>
+        <li><button class="sidebar-item" data-sort="rating">Top Rated</button></li>
+        <li><button class="sidebar-item" data-sort="recent">Newest Uploads</button></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-group">
+      <h2 class="sidebar-heading">User Categories</h2>
+      <ul class="sidebar-list" id="categoryList"></ul>
+    </div>
+
+    <div class="sidebar-group">
+      <h2 class="sidebar-heading">Quality</h2>
+      <div class="quality-pills" id="qualityPills">
+        <button class="q-pill active" data-quality="">All</button>
+        <button class="q-pill" data-quality="4K">4K</button>
+        <button class="q-pill" data-quality="1080p">1080p</button>
+        <button class="q-pill" data-quality="HD">HD</button>
+      </div>
+    </div>
+
+    <div class="sidebar-group">
+      <h2 class="sidebar-heading">Online Users (<span id="sidebarOnlineCount">0</span>)</h2>
+      <ul id="sidebarOnlineList" class="online-list"></ul>
+    </div>
+
+    <div class="sidebar-group">
+      <h2 class="sidebar-heading">Visitor Count</h2>
+      <div class="visitor-stats-card">
+        <div class="visitor-stat-row">
+          <span>Total Visits</span>
+          <strong id="sidebarTotalVisits">0</strong>
+        </div>
+        <div class="visitor-stat-row">
+          <span>Unique Visitors</span>
+          <strong id="sidebarUniqueVisitors">0</strong>
+        </div>
+        <div class="visitor-stat-row">
+          <span>Online Now</span>
+          <strong id="sidebarOnlineNow">0</strong>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+  <main class="main-content">
+    <!-- Browse / Home View -->
+    <section id="browseView">
+      <div class="feed-header">
+        <div class="feed-title-row">
+          <h1 id="feedTitle" class="feed-title">Hot Videos</h1>
+          <span class="title-verified-icon" title="Featured">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1.1 14.3-3.6-3.6 1.4-1.4 2.2 2.2 4.8-4.8 1.4 1.4z"/>
+            </svg>
+          </span>
+          <span id="userCategoryBanner" class="user-cat-pill hidden"></span>
+        </div>
+
+        <div class="feed-controls">
+          <span id="visitorStatsBadge" class="visitor-pill" title="Total visits & unique visitors">0 visits · 0 unique</span>
+          <span id="feedSubtitle" class="feed-subtitle">0 videos</span>
+          <label for="sortSelect" class="sr-only">Sort videos</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="trending">Hot</option>
+            <option value="views">Most Viewed</option>
+            <option value="rating">Top Rated</option>
+            <option value="recent">Newest</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Horizontal Pill Strip (User-Entered Categories & Tags) -->
+      <div class="pill-bar-wrap">
+        <div id="homeCategoryChips" class="pill-strip" aria-label="User categories and tags"></div>
+        <button id="scrollPillsRight" class="pill-scroll-btn" type="button" aria-label="Scroll categories right">&#8250;</button>
+        <button id="clearFiltersBtn" class="clear-filters hidden" type="button">Reset</button>
+      </div>
+
+      <div id="videoGrid" class="video-grid"></div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <h3>No videos uploaded yet</h3>
+        <p>Create an account with your category name, upload a video, or join Live Cams.</p>
+        <div class="empty-actions">
+          <button id="emptyUploadBtn" class="btn-primary" type="button">Upload Video</button>
+          <button id="emptyLiveBtn" class="btn-secondary" type="button">Open Live Cams</button>
+          <button id="emptyResetBtn" class="btn-ghost hidden" type="button">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Separate Live Cams View -->
+    <section id="liveCamsView" class="live-view hidden">
+      <div class="live-header">
+        <div>
+          <h1 class="feed-title"><span class="live-dot live-dot-lg"></span> Live Cams</h1>
+          <p class="feed-subtitle-block">Separate live cam streams — go live, watch streams, see online users, and chat below.</p>
+        </div>
+        <div class="live-header-actions">
+          <select id="liveCategoryFilter" class="sort-select" aria-label="Filter live cam category">
+            <option value="All">All Cam Categories</option>
+          </select>
+          <button id="goLiveBtn" class="btn-primary" type="button">Go Live</button>
+          <button id="endLiveBtn" class="btn-danger hidden" type="button">End My Stream</button>
+        </div>
+      </div>
+
+      <div class="live-top-grid">
+        <div class="live-stage-wrap">
+          <div id="livePlayerCard" class="live-player-card">
+            <div class="live-video-box">
+              <video id="liveLocalVideo" autoplay muted playsinline class="hidden"></video>
+              <div id="liveBroadcastPoster" class="live-broadcast-poster">
+                <div class="live-poster-badge">LIVE STAGE</div>
+                <h2 id="liveStageTitle">Live Cams Lobby</h2>
+                <p id="liveStageSubtitle">Select a live room below or click "Go Live" to start broadcasting.</p>
+              </div>
+              <span id="livePlayerPill" class="live-pill hidden"><span class="live-dot"></span> LIVE</span>
+            </div>
+            <div id="liveRoomBar" class="live-room-bar hidden">
+              <div>
+                <strong id="activeRoomHost">Host</strong>
+                <span id="activeRoomCat" class="mini-tag">Category</span>
+              </div>
+              <button id="leaveRoomBtn" class="btn-ghost" type="button">Back to Lobby</button>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="section-subheading">Active Live Cams</h2>
+            <div id="liveRoomsGrid" class="live-rooms-grid"></div>
+            <div id="liveEmptyState" class="empty-state">
+              <h3>No live cams streaming right now</h3>
+              <p>Click <strong>Go Live</strong> to enter your category and start a live stream.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="online-panel">
+          <div class="online-panel-header">
+            <h2>Online Users</h2>
+            <span id="liveOnlineCount" class="cat-count">0</span>
+          </div>
+          <ul id="liveOnlineList" class="online-list online-list-tall"></ul>
+        </aside>
+      </div>
+
+      <!-- Live Chatting Section Down Below -->
+      <section class="live-chat-panel" aria-label="Live chat">
+        <div class="chat-header">
+          <div>
+            <h2>Live Chat</h2>
+            <span id="chatRoomLabel" class="chat-room-label">Room: Lobby</span>
+          </div>
+          <span class="chat-hint">Log in to chat live with online users</span>
+        </div>
+
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <form id="chatForm" class="chat-form">
+          <input
+            id="chatInput"
+            type="text"
+            maxlength="400"
+            placeholder="Write a message to live chat..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-primary">Send</button>
+        </form>
+      </section>
+    </section>
+
+    <!-- Watch Video View -->
+    <section id="watchView" class="watch-view hidden">
+      <div class="watch-topbar">
+        <button id="backToBrowseBtn" class="btn-ghost">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Back to Home
+        </button>
+        <div id="watchBreadcrumb" class="breadcrumb"></div>
+      </div>
+
+      <div id="watchLayout" class="watch-layout">
+        <div class="player-column">
+          <div class="player-stage" id="playerStage">
+            <video id="videoPlayer" playsinline preload="metadata"></video>
+            <div id="videoFallbackNotice" class="video-fallback hidden">
+              <span>Stream unavailable offline — showing preview poster.</span>
+            </div>
+            <div class="player-controls">
+              <div class="seek-row">
+                <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
+              </div>
+              <div class="controls-row">
+                <div class="controls-left">
+                  <button id="playPauseBtn" class="ctrl-btn" title="Play / Pause (Space)">Play</button>
+                  <button id="skipBackBtn" class="ctrl-btn" title="Back 10s">-10s</button>
+                  <button id="skipFwdBtn" class="ctrl-btn" title="Forward 10s">+10s</button>
+                  <button id="muteBtn" class="ctrl-btn" title="Mute (M)">Mute</button>
+                  <input id="volumeBar" type="range" min="0" max="1" step="0.05" value="0.9" aria-label="Volume" />
+                  <span id="timeDisplay" class="time-display">00:00 / 00:00</span>
+                </div>
+                <div class="controls-right">
+                  <select id="speedSelect" class="ctrl-select" aria-label="Playback speed" title="Playback speed">
+                    <option value="0.5">0.5x</option>
+                    <option value="1" selected>1x</option>
+                    <option value="1.25">1.25x</option>
+                    <option value="1.5">1.5x</option>
+                    <option value="2">2x</option>
+                  </select>
+                  <span id="playerQualityBadge" class="quality-badge">4K</span>
+                  <button id="theaterBtn" class="ctrl-btn" title="Theater mode (T)">Theater</button>
+                  <button id="fullscreenBtn" class="ctrl-btn" title="Fullscreen (F)">Full</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="watch-meta-card">
+            <h1 id="watchTitle" class="watch-title"></h1>
+            <div class="watch-stats-bar">
+              <div id="watchStats" class="watch-stats"></div>
+              <div class="watch-actions">
+                <button id="likeBtn" class="action-btn">
+                  <span>Like</span>
+                  <strong id="likeCount">0</strong>
+                </button>
+                <button id="shareBtn" class="action-btn">Share</button>
+              </div>
+            </div>
+
+            <div class="rating-bar-wrap">
+              <div class="rating-track">
+                <div id="ratingFill" class="rating-fill" style="width: 95%"></div>
+              </div>
+              <span id="ratingLabel" class="rating-label">95% approval</span>
+            </div>
+
+            <div class="creator-row">
+              <div class="creator-avatar" id="creatorAvatar">S</div>
+              <div>
+                <div class="creator-name" id="watchCreator"></div>
+                <div class="creator-sub">Creator Channel</div>
+              </div>
+              <button id="filterByCreatorBtn" class="btn-secondary">More from creator</button>
+            </div>
+
+            <p id="watchDescription" class="watch-description"></p>
+            <div id="watchTags" class="watch-tags"></div>
+          </div>
+        </div>
+
+        <aside class="related-column">
+          <h2 class="related-heading">Up Next</h2>
+          <div id="relatedList" class="related-list"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-tabs">
+          <button id="tabLogin" class="modal-tab active" type="button">Log In</button>
+          <button id="tabSignup" class="modal-tab" type="button">Create Account</button>
+        </div>
+        <button id="closeAuthModalBtn" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <h2 id="authModalTitle" class="modal-title">Log in to senxxx</h2>
+      <p id="authModalHint" class="modal-hint hidden"></p>
+      <div id="authError" class="form-error hidden"></div>
+
+      <form id="loginForm" class="modal-form">
+        <label class="field">
+          <span>Username or Email</span>
+          <input id="loginIdentifier" type="text" required autocomplete="username" placeholder="e.g. creator_01 or you@example.com" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter your password" />
+        </label>
+        <button type="submit" class="btn-primary btn-full">Log In</button>
+      </form>
+
+      <form id="signupForm" class="modal-form hidden">
+        <label class="field">
+          <span>Username</span>
+          <input id="signupUsername" type="text" required minlength="3" maxlength="24" autocomplete="username" placeholder="3-24 characters (letters, numbers, _ . -)" />
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input id="signupEmail" type="email" required autocomplete="email" placeholder="you@example.com" />
+        </label>
+        <label class="field">
+          <span>Enter Category Name (Shown on Home Page)</span>
+          <input id="signupCategory" type="text" required minlength="2" maxlength="40" placeholder="Enter your category name" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="signupPassword" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters" />
+        </label>
+        <label class="field">
+          <span>Confirm Password</span>
+          <input id="signupConfirm" type="password" required minlength="6" autocomplete="new-password" placeholder="Repeat password" />
+        </label>
+        <button type="submit" class="btn-primary btn-full">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Go Live Modal -->
+  <div id="goLiveModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="goLiveModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="goLiveModalTitle" class="modal-title">Start Live Cam Stream</h2>
+        <button id="closeGoLiveModalBtn" class="icon-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="goLiveError" class="form-error hidden"></div>
+      <form id="goLiveForm" class="modal-form">
+        <label class="field">
+          <span>Stream Title</span>
+          <input id="liveTitleInput" type="text" required minlength="2" maxlength="100" placeholder="Enter live stream title" />
+        </label>
+        <label class="field">
+          <span>Enter Live Cam Category Name</span>
+          <input id="liveCategoryInput" type="text" required minlength="2" maxlength="40" placeholder="Enter category name" />
+        </label>
+        <label class="checkbox-field">
+          <input id="useWebcamCheckbox" type="checkbox" checked />
+          <span>Use my webcam preview (falls back to Live Stage if unavailable)</span>
+        </label>
+        <button type="submit" class="btn-primary btn-full">Go Live Now</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Upload Modal -->
+  <div id="uploadModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <h2 id="uploadModalTitle" class="modal-title">Upload New Video</h2>
+        <button id="closeUploadModalBtn" class="icon-btn" type="button" aria-label="Close upload modal">&times;</button>
+      </div>
+
+      <div id="uploadError" class="form-error hidden"></div>
+
+      <form id="uploadForm" class="modal-form">
+        <div class="upload-dropzone" id="videoDropzone">
+          <input id="uploadVideoFile" type="file" accept=".mp4,.webm,.mov,.m4v,video/mp4,video/webm,video/quicktime" required />
+          <div class="dropzone-copy">
+            <strong>Choose a video file</strong> or drag &amp; drop here
+            <span id="uploadFileMeta">MP4, WebM, MOV up to 250 MB</span>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span>Title</span>
+            <input id="uploadTitle" type="text" required minlength="2" maxlength="140" placeholder="Give your video a clear title" />
+          </label>
+          <label class="field">
+            <span>Enter Category Name</span>
+            <input id="uploadCategory" type="text" required minlength="2" maxlength="40" placeholder="Enter category name" />
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span>Quality</span>
+            <select id="uploadQuality">
+              <option value="4K">4K</option>
+              <option value="1080p" selected>1080p</option>
+              <option value="HD">HD</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Tags (comma-separated)</span>
+            <input id="uploadTags" type="text" placeholder="e.g. 4k, new, featured" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Custom Thumbnail (optional — auto-generated if empty)</span>
+          <input id="uploadThumbFile" type="file" accept=".png,.jpg,.jpeg,.webp,.svg,image/*" />
+        </label>
+
+        <label class="field">
+          <span>Description</span>
+          <textarea id="uploadDescription" rows="3" maxlength="1500" placeholder="Describe your video..."></textarea>
+        </label>
+
+        <div id="uploadProgressWrap" class="upload-progress hidden">
+          <div class="progress-track">
+            <div id="uploadProgressFill" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <span id="uploadProgressText" class="progress-text">Uploading 0%</span>
+        </div>
+
+        <div class="modal-footer">
+          <button id="cancelUploadBtn" type="button" class="btn-ghost">Cancel</button>
+          <button id="submitUploadBtn" type="submit" class="btn-primary">Publish Video</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
